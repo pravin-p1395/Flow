@@ -5,6 +5,16 @@ plugins {
 android {
     namespace = "com.zyndx.focusflow"
     compileSdk = 35
+
+    // Keep Java and Kotlin bytecode targets aligned for GitHub Actions.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     defaultConfig {
         applicationId = "com.zyndx.focusflow"
         minSdk = 26
